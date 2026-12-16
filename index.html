@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0b141a">
   <title>تواصل | YXA</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,20 +18,18 @@
 
     :root {
       color-scheme: light;
-      --bg: #f0f2f5;
+      --bg: #f4f6f8;
       --fg: #111b21;
       --card: #ffffff;
-      --border: #d1d7db;
-      --subtle: #e9edef;
-      --muted: #667781;
+      --border: #e2e8f0;
+      --subtle: #f1f5f9;
+      --muted: #64748b;
       --accent: #00a884;
       --accent-fg: #ffffff;
       --bubble-me: #d9fdd3;
       --bubble-me-fg: #111b21;
       --bubble-other: #ffffff;
       --chat-bg: #efeae2;
-      --inverse: #111b21;
-      --inverse-fg: #ffffff;
     }
 
     .dark {
@@ -39,17 +37,15 @@
       --bg: #0b141a;
       --fg: #e9edef;
       --card: #111b21;
-      --border: #222e35;
-      --subtle: #202c33;
+      --border: #1f2c34;
+      --subtle: #1d282f;
       --muted: #8696a0;
       --accent: #00a884;
-      --accent-fg: #111b21;
+      --accent-fg: #0b141a;
       --bubble-me: #005c4b;
       --bubble-me-fg: #e9edef;
       --bubble-other: #202c33;
       --chat-bg: #0b141a;
-      --inverse: #e9edef;
-      --inverse-fg: #111b21;
     }
 
     [hidden] { display: none !important; }
@@ -75,24 +71,18 @@
     }
 
     .screen { z-index: 40; background: var(--bg); }
-    .modal { z-index: 50; background: rgb(0 0 0 / 82%); }
+    .modal { z-index: 50; background: rgb(0 0 0 / 75%); }
 
     .card {
       width: 100%;
-      padding: 1rem;
+      padding: 1.1rem;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 1.1rem;
+      border-radius: 1rem;
     }
 
     .stack > * + * { margin-top: .75rem; }
-
-    .row {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-    }
-
+    .row { display: flex; align-items: center; gap: .5rem; }
     .sp { justify-content: space-between; }
 
     .inp {
@@ -102,39 +92,33 @@
       color: var(--fg);
       background: var(--subtle);
       border: 1px solid transparent;
-      border-radius: .85rem;
+      border-radius: .75rem;
       font-size: .88rem;
       outline: none;
     }
 
-    .inp:focus {
-      border-color: var(--accent);
-    }
-
-    .inp[readonly] {
-      opacity: .85;
-      font-weight: 700;
-    }
+    .inp:focus { border-color: var(--accent); }
+    .inp[readonly] { opacity: .8; font-weight: 700; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: .35rem;
-      padding: .58rem .85rem;
+      padding: .55rem .85rem;
       color: var(--fg);
       background: var(--subtle);
       border: 1px solid var(--border);
-      border-radius: .8rem;
-      font-size: .8rem;
+      border-radius: .75rem;
+      font-size: .82rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      transition: transform .12s, opacity .12s;
+      transition: opacity .15s, transform .1s;
     }
 
     .btn:hover { opacity: .88; }
-    .btn:active { transform: scale(.97); }
+    .btn:active { transform: scale(.98); }
     .btn:disabled { opacity: .45; cursor: not-allowed; }
 
     .primary {
@@ -145,12 +129,12 @@
     }
 
     .muted { color: var(--muted); }
-    .small { font-size: .72rem; }
+    .small { font-size: .74rem; }
     .mono { font-family: monospace; }
     .bold { font-weight: 900; }
 
     .wrap {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       padding: .75rem;
       height: 100vh;
@@ -171,15 +155,14 @@
     .tab.on { display: flex; flex-direction: column; }
     .tab > * + * { margin-top: .75rem; }
 
-    /* واجهة الدردشة الشبيهة بواتساب */
     .wa-shell {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 310px 1fr;
       flex: 1;
       min-height: 0;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 1.1rem;
+      border-radius: 1rem;
       overflow: hidden;
     }
 
@@ -188,13 +171,9 @@
       flex-direction: column;
       border-left: 1px solid var(--border);
       min-height: 0;
-      background: var(--card);
     }
 
-    .wa-list {
-      flex: 1;
-      overflow-y: auto;
-    }
+    .wa-list { flex: 1; overflow-y: auto; }
 
     .wa-chat-item {
       display: flex;
@@ -210,13 +189,11 @@
       cursor: pointer;
     }
 
-    .wa-chat-item:hover, .wa-chat-item.active {
-      background: var(--subtle);
-    }
+    .wa-chat-item:hover, .wa-chat-item.active { background: var(--subtle); }
 
     .avatar {
-      width: 2.6rem;
-      height: 2.6rem;
+      width: 2.5rem;
+      height: 2.5rem;
       border-radius: 50%;
       background: var(--accent);
       color: var(--accent-fg);
@@ -232,8 +209,8 @@
       position: absolute;
       bottom: 1px;
       right: 1px;
-      width: .65rem;
-      height: .65rem;
+      width: .6rem;
+      height: .6rem;
       border-radius: 50%;
       background: #25d366;
       border: 2px solid var(--card);
@@ -262,7 +239,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: .5rem;
     }
 
     .feed {
@@ -277,13 +253,11 @@
     .bubble {
       max-width: 78%;
       padding: .55rem .8rem;
-      border-radius: .9rem;
-      font-size: .85rem;
+      border-radius: .85rem;
+      font-size: .86rem;
       line-height: 1.65;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      position: relative;
-      box-shadow: 0 1px 1px rgb(0 0 0 / 12%);
     }
 
     .bubble.me {
@@ -303,8 +277,8 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: .3rem;
-      font-size: .65rem;
+      gap: .35rem;
+      font-size: .66rem;
       opacity: .75;
       margin-top: .2rem;
     }
@@ -319,8 +293,8 @@
     }
 
     .chat-img {
-      max-width: 240px;
-      max-height: 240px;
+      max-width: 230px;
+      max-height: 230px;
       border-radius: .6rem;
       display: block;
       margin-bottom: .3rem;
@@ -334,13 +308,6 @@
       display: flex;
       flex-direction: column;
       gap: .4rem;
-    }
-
-    .item {
-      padding: .75rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: .9rem;
     }
 
     .error {
@@ -358,44 +325,43 @@
       display: flex;
       flex-direction: column;
       gap: .5rem;
-      max-width: min(90vw, 360px);
+      max-width: min(90vw, 340px);
     }
 
     .toast {
-      padding: .7rem 1rem;
-      color: var(--inverse-fg);
-      background: var(--inverse);
-      border-radius: .9rem;
+      padding: .65rem .95rem;
+      color: var(--accent-fg);
+      background: var(--accent);
+      border-radius: .75rem;
       font-size: .8rem;
       font-weight: 700;
-      overflow-wrap: anywhere;
     }
 
     .logo {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 3rem;
-      height: 3rem;
+      width: 2.8rem;
+      height: 2.8rem;
       color: var(--accent-fg);
       background: var(--accent);
-      border-radius: 1rem;
+      border-radius: .85rem;
       font-weight: 900;
-    }
-
-    .post-text {
-      line-height: 1.8;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
     }
 
     .story {
       flex-shrink: 0;
-      max-width: 160px;
+      max-width: 150px;
       text-align: right;
-      white-space: normal;
       flex-direction: column;
       align-items: flex-start;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: .82rem;
     }
 
     @media (max-width: 720px) {
@@ -411,39 +377,15 @@
 </head>
 
 <body>
-  <div id="toasts" aria-live="polite" aria-atomic="true"></div>
+  <div id="toasts" aria-live="polite"></div>
 
-  <!-- إعداد Firebase -->
-  <div id="setup" class="modal" hidden role="dialog" aria-modal="true">
-    <div class="card stack" style="max-width:520px">
-      <div class="row sp">
-        <h2 class="bold">⚙️ إعدادات Firebase</h2>
-        <button class="btn" data-close aria-label="إغلاق">✕</button>
-      </div>
-      <p class="small muted" style="line-height:1.9">
-        أدخل إعدادات مشروع Firebase بصيغة JSON لتفعيل الحسابات والمحادثات السحابية.
-      </p>
-      <textarea id="fb-json" class="inp mono" rows="6" dir="ltr"
-        style="text-align:left"></textarea>
-      <div class="row">
-        <button id="fb-save" class="btn primary" style="flex:1">حفظ وتفعيل</button>
-        <button id="fb-clear" class="btn">مسح الإعدادات</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- تسجيل الدخول (المزوّدات المفعّلة فقط: Google, Apple, البريد) -->
   <div id="auth" class="screen">
-    <div class="card stack" style="max-width:420px">
+    <div class="card stack" style="max-width:400px">
       <div class="stack" style="text-align:center">
         <div class="logo" style="margin:auto">YXA</div>
-        <h2 class="bold">تواصل | YXA</h2>
-        <p id="mode-badge" class="small muted">جاري التحميل...</p>
+        <h2 class="bold" style="margin:0">تواصل | YXA</h2>
+        <p id="mode-badge" class="small muted" style="margin:0">جاري الاتصال...</p>
       </div>
-
-      <p id="file-warn" class="error" hidden>
-        ⚠️ الدخول الاجتماعي يحتاج إلى رابط http(s) أو localhost.
-      </p>
 
       <button class="btn primary provider" data-provider="google" style="width:100%">
         الدخول بحساب Google
@@ -452,61 +394,52 @@
         الدخول بحساب Apple
       </button>
 
-      <p class="small muted" style="text-align:center">أو بالبريد الإلكتروني</p>
       <input id="em" type="email" class="inp" placeholder="البريد الإلكتروني" autocomplete="email">
-      <input id="pw" type="password" class="inp"
-        placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="current-password">
+      <input id="pw" type="password" class="inp" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="current-password">
 
       <div class="row">
         <button id="em-in" class="btn primary" style="flex:1">دخول</button>
         <button id="em-up" class="btn" style="flex:1">إنشاء حساب</button>
       </div>
 
-      <button id="open-setup" class="btn small" style="width:100%">
-        ⚙️ إعداد مشروع Firebase
-      </button>
       <p id="auth-err" class="error" role="alert"></p>
     </div>
   </div>
 
-  <!-- التطبيق -->
   <div id="app" hidden>
     <main class="wrap">
       <header class="row sp card" style="padding:.6rem .9rem;flex-shrink:0">
         <div class="row">
-          <div class="logo" style="width:2.3rem;height:2.3rem;font-size:.75rem">YXA</div>
+          <div class="logo" style="width:2.2rem;height:2.2rem;font-size:.75rem">YXA</div>
           <div>
             <div class="bold">تواصل <span id="u-yxa" class="mono small muted"></span></div>
             <div id="u-name" class="small muted"></div>
           </div>
         </div>
         <div class="row">
-          <button class="btn" id="b-theme" title="تغيير المظهر" aria-label="تغيير المظهر">🌓</button>
-          <button class="btn" id="b-out" title="تسجيل الخروج" aria-label="تسجيل الخروج">🚪</button>
+          <button class="btn" id="b-theme" title="تغيير المظهر">🌓</button>
+          <button class="btn" id="b-out" title="خروج">🚪</button>
         </div>
       </header>
 
-      <nav id="tabs" class="tabs" aria-label="التنقل"></nav>
+      <nav id="tabs" class="tabs"></nav>
 
-      <!-- تبويب المحادثات (بديل واتساب) -->
       <section id="t-chats" class="tab on">
         <div id="wa-shell" class="wa-shell">
           <aside class="wa-sidebar">
             <div class="stack" style="padding:.7rem;border-bottom:1px solid var(--border)">
               <div class="row">
-                <input id="f-in" class="inp mono" placeholder="إضافة برقم YXA-123456" dir="ltr">
-                <button class="btn primary" id="f-add" title="إضافة جهة اتصال">+</button>
+                <input id="f-in" class="inp mono" placeholder="رقم الجوال أو YXA-123456" dir="ltr">
+                <button class="btn primary" id="f-add">+</button>
               </div>
-              <input id="chat-search" class="inp" placeholder="🔍 بحث في المحادثات...">
+              <input id="chat-search" class="inp" placeholder="بحث...">
             </div>
             <div id="f-list" class="wa-list"></div>
           </aside>
 
           <div class="wa-main">
-            <div id="chat-empty" style="margin:auto;text-align:center;padding:2rem">
-              <div class="logo" style="margin:0 auto .8rem;width:3.6rem;height:3.6rem">💬</div>
-              <div class="bold">تواصل | YXA للمراسلة الفورية</div>
-              <p class="small muted">اختر محادثة من القائمة أو أضف صديقاً برقم YXA لبدء الدردشة.</p>
+            <div id="chat-empty" class="empty-state" style="margin:auto">
+              اختر محادثة أو أضف صديقاً برقم الجوال أو رقم YXA للبدء.
             </div>
 
             <div id="chat-active" hidden style="display:flex;flex-direction:column;height:100%">
@@ -530,7 +463,7 @@
                   <button id="reply-cancel" class="btn small" style="padding:.15rem .45rem">✕</button>
                 </div>
                 <div class="row">
-                  <label class="btn" title="إرسال صورة" style="cursor:pointer">
+                  <label class="btn" title="صورة" style="cursor:pointer">
                     📷
                     <input id="c-img" type="file" accept="image/*" hidden>
                   </label>
@@ -544,21 +477,19 @@
         </div>
       </section>
 
-      <!-- تبويب الحالة والمنشورات -->
       <section id="t-home" class="tab">
         <div class="card stack">
           <div class="row sp">
-            <b>الحالات (الستوريات)</b>
-            <button class="btn primary" id="st-add">+ حالة جديدة</button>
+            <b>الحالات</b>
+            <button class="btn primary" id="st-add">+ حالة</button>
           </div>
           <div id="stories" class="row" style="overflow-x:auto"></div>
         </div>
 
         <div class="card stack">
-          <textarea id="post-in" class="inp" rows="2" maxlength="1000"
-            placeholder="شارك تحديثاً عاماً مع جهات اتصالك..." style="resize:vertical"></textarea>
+          <textarea id="post-in" class="inp" rows="2" maxlength="1000" placeholder="اكتب تحديثاً..."></textarea>
           <div class="row" style="justify-content:flex-end">
-            <button class="btn" id="post-ai">✨ تحسين الصياغة</button>
+            <button class="btn" id="post-ai">✨ تحسين</button>
             <button class="btn primary" id="post-add">نشر</button>
           </div>
         </div>
@@ -566,114 +497,82 @@
         <div id="posts" class="stack"></div>
       </section>
 
-      <!-- تبويب المساعد الذكي -->
       <section id="t-ai" class="tab">
-        <div class="card stack">
-          <b>🧠 مساعد YXA الذكي</b>
-          <p id="ai-mode-note" class="small muted">
-            متصل بـ Firebase AI، ويمكنك أيضاً حفظ مفتاح Gemini API كاحتياط.
-          </p>
-          <div class="row" id="g-key-row">
-            <input id="g-key" type="password" class="inp mono"
-              placeholder="مفتاح Gemini API (اختياري)" autocomplete="off">
-            <button class="btn primary" id="g-save">حفظ</button>
-          </div>
-        </div>
         <div class="card stack" style="flex:1;display:flex;flex-direction:column;min-height:280px">
-          <div id="ai-feed" class="feed" aria-live="polite" style="background:var(--chat-bg);border-radius:.8rem"></div>
+          <div class="row sp">
+            <b>المساعد الذكي</b>
+            <div class="row">
+              <input id="g-key" type="password" class="inp mono" style="width:170px;padding:.35rem .6rem" placeholder="مفتاح Gemini (اختياري)">
+              <button class="btn" id="g-save">حفظ</button>
+            </div>
+          </div>
+          <div id="ai-feed" class="feed" style="background:var(--chat-bg);border-radius:.75rem"></div>
           <div class="row">
-            <input id="ai-in" class="inp" placeholder="اسأل المساعد الذكي...">
+            <input id="ai-in" class="inp" placeholder="اسأل المساعد...">
             <button class="btn primary" id="ai-send">إرسال</button>
           </div>
         </div>
       </section>
 
-      <!-- تبويب الحساب -->
       <section id="t-me" class="tab">
         <div class="card stack">
-          <b>الملف الشخصي والإعدادات</b>
+          <b>الملف الشخصي</b>
           <div>
-            <label class="small muted" for="a-name">الاسم الظاهر</label>
+            <label class="small muted" for="a-name">الاسم</label>
             <input id="a-name" class="inp" maxlength="60">
           </div>
           <div>
-            <label class="small muted" for="a-bio">الحالة (About)</label>
-            <input id="a-bio" class="inp" maxlength="100" placeholder="متاح للتواصل على YXA">
+            <label class="small muted" for="a-phone">رقم الجوال</label>
+            <input id="a-phone" type="tel" class="inp mono" dir="ltr" maxlength="20" placeholder="05xxxxxxxx">
           </div>
           <div>
-            <label class="small muted" for="a-yxa">رقم YXA الخاص بك</label>
+            <label class="small muted" for="a-bio">الحالة</label>
+            <input id="a-bio" class="inp" maxlength="100">
+          </div>
+          <div>
+            <label class="small muted" for="a-yxa">رقم YXA</label>
             <input id="a-yxa" class="inp mono" readonly>
           </div>
           <div>
-            <label class="small muted" for="a-mail">البريد الإلكتروني</label>
+            <label class="small muted" for="a-mail">البريد</label>
             <input id="a-mail" class="inp" readonly>
           </div>
-          <div class="row" style="flex-wrap:wrap">
-            <button class="btn primary" id="a-save">حفظ التعديلات</button>
+          <div class="row">
+            <button class="btn primary" id="a-save">حفظ</button>
             <button class="btn" id="a-copy">نسخ رقم YXA</button>
-            <button class="btn" id="b-contact">📞 الدعم المباشر</button>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- عرض ستوري -->
-  <div id="m-story" class="modal" hidden role="dialog" aria-modal="true">
-    <div class="card stack" style="max-width:380px">
+  <div id="m-story" class="modal" hidden role="dialog">
+    <div class="card stack" style="max-width:360px">
       <div class="row sp">
         <b id="s-by"></b>
-        <button class="btn" data-close aria-label="إغلاق">✕</button>
+        <button class="btn" data-close>✕</button>
       </div>
-      <p id="s-tx" style="padding:2rem 0;text-align:center;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere"></p>
+      <p id="s-tx" style="padding:1.5rem 0;text-align:center;font-weight:700;white-space:pre-wrap"></p>
     </div>
   </div>
 
-  <!-- إضافة ستوري -->
-  <div id="m-add-story" class="modal" hidden role="dialog" aria-modal="true">
-    <div class="card stack" style="max-width:400px">
+  <div id="m-add-story" class="modal" hidden role="dialog">
+    <div class="card stack" style="max-width:380px">
       <div class="row sp">
-        <b>+ إضافة حالة جديدة</b>
-        <button class="btn" data-close aria-label="إغلاق">✕</button>
+        <b>حالة جديدة</b>
+        <button class="btn" data-close>✕</button>
       </div>
-      <textarea id="st-in" class="inp" rows="3" maxlength="300"
-        placeholder="اكتب حالتك هنا..."></textarea>
-      <button id="st-save" class="btn primary" style="width:100%">نشر الحالة</button>
+      <textarea id="st-in" class="inp" rows="3" maxlength="300" placeholder="اكتب حالتك..."></textarea>
+      <button id="st-save" class="btn primary" style="width:100%">نشر</button>
     </div>
   </div>
 
-  <!-- تأكيد الحذف -->
-  <div id="m-del" class="modal" hidden role="dialog" aria-modal="true">
-    <div class="card stack" style="max-width:340px;text-align:center">
-      <b>هل تريد حذف هذا المنشور؟</b>
+  <div id="m-del" class="modal" hidden role="dialog">
+    <div class="card stack" style="max-width:320px;text-align:center">
+      <b>حذف المنشور؟</b>
       <div class="row">
-        <button id="del-yes" class="btn primary" style="flex:1">نعم، احذف</button>
+        <button id="del-yes" class="btn primary" style="flex:1">حذف</button>
         <button class="btn" data-close style="flex:1">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- التواصل -->
-  <div id="m-contact" class="modal" hidden role="dialog" aria-modal="true">
-    <div class="card stack" style="max-width:400px">
-      <div class="row sp">
-        <b>📞 التواصل المباشر</b>
-        <button class="btn" data-close aria-label="إغلاق">✕</button>
-      </div>
-      <div class="item row sp">
-        <div>
-          <div class="small muted">واتساب مباشر</div>
-          <div class="bold mono" dir="ltr">0563068840</div>
-        </div>
-        <a href="https://wa.me/966563068840" target="_blank"
-          rel="noopener noreferrer" class="btn primary">مراسلة</a>
-      </div>
-      <div class="item row sp">
-        <div>
-          <div class="small muted">البريد الإلكتروني</div>
-          <div class="bold mono" style="font-size:.75rem">ya8827860@gmail.com</div>
-        </div>
-        <button id="copy-mail" class="btn">نسخ</button>
       </div>
     </div>
   </div>
@@ -691,163 +590,101 @@
     function toast(text) {
       const node = el("div", "toast", text);
       $("toasts").append(node);
-      setTimeout(() => node.remove(), 3500);
+      setTimeout(() => node.remove(), 3200);
     }
 
-    function formatTime(timestamp) {
+    function formatTime(ts) {
       try {
-        if (!timestamp) return "الآن";
-        const date = timestamp?.toDate ? timestamp.toDate() : new Date(timestamp);
-        return date.toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
+        if (!ts) return "الآن";
+        const d = ts?.toDate ? ts.toDate() : new Date(ts);
+        return d.toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
       } catch {
         return "الآن";
       }
     }
 
+    function normalizePhone(raw) {
+      const digits = String(raw || "")
+        .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632))
+        .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+        .replace(/\D/g, "");
+      if (digits.startsWith("00966")) return digits.slice(2);
+      if (digits.startsWith("966") && digits.length >= 12) return digits;
+      if (digits.startsWith("05") && digits.length === 10) return "966" + digits.slice(1);
+      return digits;
+    }
+
     const errorMessages = {
-      "auth/unauthorized-domain": "هذا النطاق غير مضاف إلى النطاقات المصرح بها في Firebase.",
-      "auth/operation-not-supported-in-this-environment": "شغّل الصفحة من رابط http(s) أو localhost.",
+      "auth/unauthorized-domain": "هذا النطاق غير مصرح به في Firebase.",
       "auth/popup-closed-by-user": "أُغلقت نافذة الدخول.",
-      "auth/cancelled-popup-request": "أُلغيت نافذة الدخول السابقة.",
       "auth/popup-blocked": "المتصفح حظر النافذة المنبثقة.",
-      "auth/operation-not-allowed": "طريقة الدخول غير مفعّلة في Firebase.",
       "auth/invalid-credential": "بيانات الدخول غير صحيحة.",
       "auth/email-already-in-use": "البريد مستخدم مسبقاً.",
-      "auth/weak-password": "كلمة المرور ضعيفة (6 أحرف على الأقل).",
+      "auth/weak-password": "كلمة المرور 6 أحرف على الأقل.",
       "auth/invalid-email": "البريد الإلكتروني غير صالح.",
-      "auth/network-request-failed": "تعذّر الاتصال بالإنترنت.",
-      "auth/too-many-requests": "تم تجاوز حد المحاولات مؤقتاً؛ انتظر قليلاً ثم أعد المحاولة.",
+      "auth/network-request-failed": "تحقق من الاتصال بالإنترنت.",
+      "auth/too-many-requests": "محاولات كثيرة؛ انتظر قليلاً ثم أعد المحاولة.",
       "permission-denied": "لا توجد صلاحية؛ راجع قواعد Firestore."
     };
 
-    const errorText = error => errorMessages[error?.code] || error?.message || String(error);
-
-    const LocalStore = {
-      get(key, fallback) {
-        try {
-          return JSON.parse(localStorage.getItem("yxa_db_" + key)) ?? fallback;
-        } catch {
-          return fallback;
-        }
-      },
-      set(key, value) {
-        try {
-          localStorage.setItem("yxa_db_" + key, JSON.stringify(value));
-          return true;
-        } catch {
-          toast("تعذّر الحفظ في هذا المتصفح.");
-          return false;
-        }
-      }
-    };
+    const errorText = err => errorMessages[err?.code] || err?.message || String(err);
 
     function setTheme(theme) {
       document.documentElement.classList.toggle("dark", theme === "dark");
-      try {
-        localStorage.setItem("yxa_theme", theme);
-      } catch {}
+      try { localStorage.setItem("yxa_theme", theme); } catch {}
     }
 
-    try {
-      setTheme(localStorage.getItem("yxa_theme") || "dark");
-    } catch {
-      setTheme("dark");
-    }
-
-    $("b-theme").onclick = () => {
-      setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
-    };
+    try { setTheme(localStorage.getItem("yxa_theme") || "dark"); } catch { setTheme("dark"); }
+    $("b-theme").onclick = () => setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
 
     let me = null;
     let friends = [];
     let posts = [];
     let pendingDeleteId = null;
     let chatFriend = null;
-    let chatUnsubscribe = null;
-    let friendStatusUnsub = null;
+    let chatUnsub = null;
+    let statusUnsub = null;
     let typingTimer = null;
     let replyQuote = null;
     let mediaRecorder = null;
     let audioChunks = [];
-    let unsubscribers = [];
+    let unsubs = [];
     let geminiKey = "";
     let authBusy = false;
 
-    try {
-      geminiKey = localStorage.getItem("yxa_gkey") || "";
-    } catch {}
+    try { geminiKey = localStorage.getItem("yxa_gkey") || ""; } catch {}
     $("g-key").value = geminiKey;
 
-    function setAuthButtonsDisabled(disabled) {
+    function setAuthDisabled(disabled) {
       authBusy = disabled;
-      document.querySelectorAll("[data-provider]").forEach(btn => {
-        if (cloudMode) btn.disabled = disabled;
-      });
+      document.querySelectorAll("[data-provider]").forEach(b => b.disabled = disabled);
       $("em-in").disabled = disabled;
       $("em-up").disabled = disabled;
     }
 
-    function openModal(id) {
-      $(id).hidden = false;
-    }
+    const openModal = id => { $(id).hidden = false; };
+    const closeModals = () => document.querySelectorAll(".modal").forEach(m => m.hidden = true);
 
-    function closeModals() {
-      document.querySelectorAll(".modal").forEach(modal => {
-        modal.hidden = true;
-      });
-    }
-
-    document.querySelectorAll("[data-close]").forEach(button => {
-      button.onclick = closeModals;
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeModals();
-    });
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeModals);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
 
     async function copyText(text) {
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          const textarea = el("textarea");
-          textarea.value = text;
-          textarea.style.position = "fixed";
-          textarea.style.opacity = "0";
-          document.body.append(textarea);
-          textarea.select();
-          const copied = document.execCommand("copy");
-          textarea.remove();
-          if (!copied) throw new Error("تعذّر النسخ");
-        }
+        await navigator.clipboard.writeText(text);
         toast("تم النسخ: " + text);
       } catch {
-        toast("تعذّر النسخ: " + text);
+        toast("تعذّر النسخ");
       }
     }
 
-    $("b-contact").onclick = () => openModal("m-contact");
-    $("copy-mail").onclick = () => copyText("ya8827860@gmail.com");
-
-    const tabs = [
-      ["chats", "💬 المحادثات"],
-      ["home", "⭕ الحالات والمنشورات"],
-      ["ai", "🧠 الذكاء"],
-      ["me", "👤 حسابي"]
-    ];
-
-    tabs.forEach(([id, label], index) => {
-      const button = el("button", "btn" + (index === 0 ? " primary" : ""), label);
-      button.type = "button";
-      button.onclick = () => {
-        document.querySelectorAll(".tab").forEach(section => {
-          section.classList.toggle("on", section.id === "t-" + id);
-        });
-        $("tabs").querySelectorAll(".btn").forEach(tabButton => {
-          tabButton.classList.toggle("primary", tabButton === button);
-        });
+    [["chats", "💬 المحادثات"], ["home", "⭕ الحالات"], ["ai", "🧠 الذكاء"], ["me", "👤 حسابي"]].forEach(([id, label], idx) => {
+      const btn = el("button", "btn" + (idx === 0 ? " primary" : ""), label);
+      btn.type = "button";
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach(s => s.classList.toggle("on", s.id === "t-" + id));
+        $("tabs").querySelectorAll(".btn").forEach(b => b.classList.toggle("primary", b === btn));
       };
-      $("tabs").append(button);
+      $("tabs").append(btn);
     });
 
     function updateProfileUI() {
@@ -855,47 +692,51 @@
       $("u-yxa").textContent = me.yxaId;
       $("u-name").textContent = me.name;
       $("a-name").value = me.name;
+      $("a-phone").value = me.phone || "";
       $("a-bio").value = me.bio || "";
       $("a-yxa").value = me.yxaId;
-      $("a-mail").value = me.email || "(بدون بريد)";
+      $("a-mail").value = me.email || "";
     }
 
     function renderStories(items) {
-      const container = $("stories");
-      container.replaceChildren();
-
-      items.forEach(story => {
-        const button = el("button", "btn story");
-        button.type = "button";
-        button.append(
-          el("span", "small bold", story.author || "عضو"),
-          el("span", "small muted", String(story.text || "").slice(0, 28))
-        );
-        button.onclick = () => {
-          $("s-by").textContent = story.author || "عضو";
-          $("s-tx").textContent = story.text || "";
+      const box = $("stories");
+      box.replaceChildren();
+      if (!items.length) {
+        box.append(el("span", "small muted", "لا توجد حالات"));
+        return;
+      }
+      items.forEach(s => {
+        const btn = el("button", "btn story");
+        btn.type = "button";
+        btn.append(el("span", "small bold", s.author || "عضو"), el("span", "small muted", String(s.text || "").slice(0, 26)));
+        btn.onclick = () => {
+          $("s-by").textContent = s.author || "عضو";
+          $("s-tx").textContent = s.text || "";
           openModal("m-story");
         };
-        container.append(button);
+        box.append(btn);
       });
-
-      if (!items.length) {
-        container.append(el("span", "small muted", "لا توجد حالات حالياً"));
-      }
     }
 
     function renderFriends(items) {
       friends = items;
-      const filter = $("chat-search").value.trim().toLowerCase();
-      const filtered = filter
+      const q = $("chat-search").value.trim().toLowerCase();
+      const qDigits = normalizePhone(q);
+      const filtered = q
         ? items.filter(f =>
-            (f.name || "").toLowerCase().includes(filter) ||
-            (f.yxaId || "").toLowerCase().includes(filter)
+            (f.name || "").toLowerCase().includes(q) ||
+            (f.yxaId || "").toLowerCase().includes(q) ||
+            (qDigits && String(f.phoneDigits || "").includes(qDigits))
           )
         : items;
 
       const list = $("f-list");
       list.replaceChildren();
+
+      if (!filtered.length) {
+        list.append(el("div", "empty-state", "لا توجد محادثات"));
+        return;
+      }
 
       filtered.forEach(friend => {
         const btn = el("button", "wa-chat-item" + (chatFriend?.id === friend.id ? " active" : ""));
@@ -909,31 +750,21 @@
         body.style.minWidth = "0";
 
         const top = el("div", "row sp");
-        top.append(
-          el("span", "bold", friend.name || "عضو"),
-          el("span", "small muted", friend.lastTime || "")
-        );
+        top.append(el("span", "bold", friend.name || "عضو"), el("span", "small muted", friend.lastTime || ""));
 
         const bottom = el("div", "row sp");
-        const preview = el("span", "small muted", friend.lastMsg || friend.yxaId || "");
+        const preview = el("span", "small muted", friend.lastMsg || friend.phone || friend.yxaId || "");
         preview.style.overflow = "hidden";
         preview.style.textOverflow = "ellipsis";
         preview.style.whiteSpace = "nowrap";
         bottom.append(preview);
-
-        if (friend.unread > 0) {
-          bottom.append(el("span", "badge", friend.unread));
-        }
+        if (friend.unread > 0) bottom.append(el("span", "badge", friend.unread));
 
         body.append(top, bottom);
         btn.append(av, body);
         btn.onclick = () => openChat(friend);
         list.append(btn);
       });
-
-      if (!filtered.length) {
-        list.append(el("p", "small muted", "لا توجد محادثات. أضف صديقاً برقم YXA بالأعلى."));
-      }
     }
 
     $("chat-search").oninput = () => renderFriends(friends);
@@ -941,108 +772,37 @@
     function renderPosts() {
       const feed = $("posts");
       feed.replaceChildren();
-
+      if (!posts.length) {
+        feed.append(el("div", "empty-state", "لا توجد منشورات"));
+        return;
+      }
       posts.forEach(post => {
         const card = el("article", "card stack");
         const header = el("div", "row sp");
         const actions = el("div", "row");
         const likes = Array.isArray(post.likes) ? post.likes : [];
-        const likedByMe = Boolean(me && likes.includes(me.uid));
+        const liked = Boolean(me && likes.includes(me.uid));
 
-        header.append(
-          el("b", "", post.author || "عضو"),
-          el("span", "small muted", post.timeStr || formatTime(post.ts))
-        );
+        header.append(el("b", "", post.author || "عضو"), el("span", "small muted", formatTime(post.ts)));
+        const text = el("p", "", post.text || "");
+        text.style.margin = "0";
+        text.style.whiteSpace = "pre-wrap";
 
-        const text = el("p", "post-text", post.text || "");
-        const likeButton = el(
-          "button",
-          "btn" + (likedByMe ? " primary" : ""),
-          "❤️ " + likes.length
-        );
-        likeButton.type = "button";
-        likeButton.onclick = () => toggleLike(post, likes, likedByMe);
-        actions.append(likeButton);
+        const likeBtn = el("button", "btn" + (liked ? " primary" : ""), "❤️ " + likes.length);
+        likeBtn.type = "button";
+        likeBtn.onclick = () => toggleLike(post, liked);
+        actions.append(likeBtn);
 
         if (me && post.uid === me.uid) {
-          const deleteButton = el("button", "btn", "🗑️ حذف");
-          deleteButton.type = "button";
-          deleteButton.onclick = () => {
-            pendingDeleteId = post.id;
-            openModal("m-del");
-          };
-          actions.append(deleteButton);
+          const delBtn = el("button", "btn", "🗑️");
+          delBtn.type = "button";
+          delBtn.onclick = () => { pendingDeleteId = post.id; openModal("m-del"); };
+          actions.append(delBtn);
         }
 
         card.append(header, text, actions);
         feed.append(card);
       });
-    }
-
-    function renderLocalData() {
-      posts = LocalStore.get("posts", [{
-        id: "welcome",
-        uid: "system",
-        author: "إدارة YXA",
-        text: "مرحباً بك في تواصل | YXA!",
-        likes: [],
-        timeStr: "الآن"
-      }]);
-
-      renderPosts();
-      renderStories(LocalStore.get("stories", [{
-        author: "تواصل",
-        text: "أهلاً بك في تواصل YXA ✨"
-      }]));
-      renderFriends(LocalStore.get("friends", [{
-        id: "support",
-        name: "الدعم الفني YXA",
-        yxaId: "YXA-056306",
-        lastMsg: "مرحباً! كيف نساعدك؟",
-        online: true
-      }]));
-    }
-
-    function createLocalProfile(email) {
-      const storageKey = "yxa_demo_user_" + email.toLowerCase();
-      let profile = null;
-      try {
-        profile = JSON.parse(localStorage.getItem(storageKey) || "null");
-      } catch {}
-
-      if (!profile) {
-        const uid = globalThis.crypto?.randomUUID
-          ? globalThis.crypto.randomUUID()
-          : Date.now() + "_" + Math.random().toString(36).slice(2);
-
-        profile = {
-          uid: "local_" + uid,
-          name: email.split("@")[0] || "مستخدم YXA",
-          bio: "متاح للتواصل على YXA",
-          yxaId: "YXA-" + Math.floor(100000 + Math.random() * 900000),
-          email
-        };
-        try {
-          localStorage.setItem(storageKey, JSON.stringify(profile));
-        } catch {}
-      }
-      return profile;
-    }
-
-    function enterLocalSession(email) {
-      me = createLocalProfile(email);
-      try {
-        localStorage.setItem("yxa_demo_last_email", email);
-      } catch {}
-      $("auth").hidden = true;
-      $("app").hidden = false;
-      updateProfileUI();
-      renderLocalData();
-      toast("تم الدخول إلى وضع التجربة المحلي.");
-    }
-
-    function authError(text) {
-      $("auth-err").textContent = text || "";
     }
 
     const firebaseConfig = {
@@ -1055,68 +815,13 @@
       measurementId: "G-HJLW4BRQC5"
     };
 
-    let savedConfig = null;
-    try {
-      savedConfig = JSON.parse(localStorage.getItem("yxa_fb_cfg") || "null");
-    } catch {}
-
-    function isValidConfig(config) {
-      return Boolean(
-        config &&
-        typeof config.apiKey === "string" &&
-        config.apiKey &&
-        typeof config.projectId === "string" &&
-        config.projectId &&
-        config.authDomain &&
-        config.appId
-      );
-    }
-
-    const activeConfig = isValidConfig(savedConfig)
-      ? savedConfig
-      : isValidConfig(firebaseConfig)
-        ? firebaseConfig
-        : null;
-
-    let cloudMode = false;
     let auth = null;
     let db = null;
     let aiModel = null;
     let fb = {};
 
-    if (location.protocol === "file:") {
-      $("file-warn").hidden = false;
-    }
-
-    $("open-setup").onclick = () => {
-      $("fb-json").value = savedConfig ? JSON.stringify(savedConfig, null, 2) : JSON.stringify(firebaseConfig, null, 2);
-      $("setup").hidden = false;
-    };
-
-    $("fb-save").onclick = () => {
-      try {
-        const config = JSON.parse($("fb-json").value.trim());
-        if (!isValidConfig(config)) {
-          throw new Error("تحقق من apiKey وauthDomain وprojectId وappId.");
-        }
-        localStorage.setItem("yxa_fb_cfg", JSON.stringify(config));
-        toast("تم حفظ الإعدادات. ستُعاد الصفحة لتفعيلها.");
-        setTimeout(() => location.reload(), 600);
-      } catch (error) {
-        toast("إعدادات غير صالحة: " + error.message);
-      }
-    };
-
-    $("fb-clear").onclick = () => {
-      try {
-        localStorage.removeItem("yxa_fb_cfg");
-      } catch {}
-      toast("تم مسح إعدادات Firebase.");
-      setTimeout(() => location.reload(), 600);
-    };
-
     function updatePresence(isOnline) {
-      if (!cloudMode || !me) return;
+      if (!db || !me) return;
       fb.updateDoc(fb.doc(db, "users", me.uid), {
         online: isOnline,
         lastSeen: fb.serverTimestamp()
@@ -1124,297 +829,154 @@
     }
 
     window.addEventListener("beforeunload", () => updatePresence(false));
-    document.addEventListener("visibilitychange", () => {
-      updatePresence(document.visibilityState === "visible");
-    });
+    document.addEventListener("visibilitychange", () => updatePresence(document.visibilityState === "visible"));
 
-    function listenToCloudData() {
-      unsubscribers.forEach(unsubscribe => unsubscribe());
-      unsubscribers = [];
-      const onError = error => toast(errorText(error));
+    function listenCloud() {
+      unsubs.forEach(u => u());
+      unsubs = [];
+      const onErr = err => toast(errorText(err));
 
-      unsubscribers.push(
-        fb.onSnapshot(
-          fb.query(fb.collection(db, "posts"), fb.orderBy("ts", "desc"), fb.limit(50)),
-          snapshot => {
-            posts = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
-            renderPosts();
-          },
-          onError
-        )
-      );
+      unsubs.push(fb.onSnapshot(fb.query(fb.collection(db, "posts"), fb.orderBy("ts", "desc"), fb.limit(50)), snap => {
+        posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPosts();
+      }, onErr));
 
-      unsubscribers.push(
-        fb.onSnapshot(
-          fb.query(fb.collection(db, "stories"), fb.orderBy("ts", "desc"), fb.limit(20)),
-          snapshot => {
-            renderStories(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
-          },
-          onError
-        )
-      );
+      unsubs.push(fb.onSnapshot(fb.query(fb.collection(db, "stories"), fb.orderBy("ts", "desc"), fb.limit(20)), snap => {
+        renderStories(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      }, onErr));
 
-      unsubscribers.push(
-        fb.onSnapshot(
-          fb.collection(db, "users", me.uid, "friends"),
-          snapshot => {
-            renderFriends(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
-          },
-          onError
-        )
-      );
-    }
-
-    function fallbackProfile(user) {
-      const digits = [...String(user.uid || "000000")].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) % 900000, 100000);
-      return {
-        uid: user.uid,
-        name: user.displayName || (user.email || "مستخدم").split("@")[0],
-        bio: "متاح للتواصل على YXA",
-        yxaId: "YXA-" + String(digits).padStart(6, "0"),
-        email: user.email || ""
-      };
+      unsubs.push(fb.onSnapshot(fb.collection(db, "users", me.uid, "friends"), snap => {
+        renderFriends(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      }, onErr));
     }
 
     async function ensureProfile(user) {
-      const profileRef = fb.doc(db, "users", user.uid);
-      const snapshot = await fb.getDoc(profileRef);
-      if (snapshot.exists()) {
-        return { uid: user.uid, ...snapshot.data() };
-      }
+      const ref = fb.doc(db, "users", user.uid);
+      const snap = await fb.getDoc(ref);
+      if (snap.exists()) return { uid: user.uid, ...snap.data() };
 
-      let yxaId = null;
-      for (let attempt = 0; attempt < 8 && !yxaId; attempt++) {
-        const candidate = "YXA-" + Math.floor(100000 + Math.random() * 900000);
-        const existing = await fb.getDocs(
-          fb.query(fb.collection(db, "users"), fb.where("yxaId", "==", candidate), fb.limit(1))
-        );
-        if (existing.empty) yxaId = candidate;
-      }
-
-      if (!yxaId) {
-        yxaId = fallbackProfile(user).yxaId;
-      }
-
+      const yxaId = "YXA-" + Math.floor(100000 + Math.random() * 900000);
       const profile = {
-        name: user.displayName || (user.email || "مستخدم").split("@")[0],
+        name: user.displayName || (user.email || "عضو").split("@")[0],
+        phone: "",
+        phoneDigits: "",
         bio: "متاح للتواصل على YXA",
         yxaId,
         online: true,
         created: fb.serverTimestamp()
       };
-      await fb.setDoc(profileRef, profile);
+      await fb.setDoc(ref, profile);
       return { uid: user.uid, ...profile };
     }
 
     async function initApp() {
-      if (activeConfig) {
-        try {
-          const v = "10.14.1";
-          const [appMod, authMod, fsMod] = await Promise.all([
-            import(`https://www.gstatic.com/firebasejs/${v}/firebase-app.js`),
-            import(`https://www.gstatic.com/firebasejs/${v}/firebase-auth.js`),
-            import(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore.js`)
-          ]);
-
-          fb = { ...authMod, ...fsMod };
-          const firebaseApp = appMod.initializeApp(activeConfig);
-          auth = authMod.getAuth(firebaseApp);
-          db = fsMod.getFirestore(firebaseApp);
-          cloudMode = true;
-          $("mode-badge").textContent = "متصل بالسحابة: Firebase (" + activeConfig.projectId + ")";
-
-          try {
-            const appCheckMod = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-app-check.js`);
-            if (typeof appCheckMod.initializeAppCheck === "function") {
-              if (["localhost", "127.0.0.1"].includes(location.hostname)) {
-                self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-              }
-              const provider = activeConfig.recaptchaSiteKey && typeof appCheckMod.ReCaptchaV3Provider === "function"
-                ? new appCheckMod.ReCaptchaV3Provider(activeConfig.recaptchaSiteKey)
-                : typeof appCheckMod.CustomProvider === "function"
-                  ? new appCheckMod.CustomProvider({
-                      getToken: async () => ({ token: "", expireTimeMillis: Date.now() + 60000 })
-                    })
-                  : null;
-              if (provider) {
-                appCheckMod.initializeAppCheck(firebaseApp, {
-                  provider,
-                  isTokenAutoRefreshEnabled: true
-                });
-              }
-            }
-          } catch {}
-
-          try {
-            const aiMod = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-ai.js`);
-            if (typeof aiMod.getAI === "function" && typeof aiMod.getGenerativeModel === "function") {
-              const backend = typeof aiMod.GoogleAIBackend === "function"
-                ? new aiMod.GoogleAIBackend()
-                : undefined;
-              const ai = backend ? aiMod.getAI(firebaseApp, { backend }) : aiMod.getAI(firebaseApp);
-              aiModel = aiMod.getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
-            }
-          } catch {}
-
-          authMod.onAuthStateChanged(auth, async user => {
-            unsubscribers.forEach(unsubscribe => unsubscribe());
-            unsubscribers = [];
-
-            if (!user) {
-              me = null;
-              $("app").hidden = true;
-              $("auth").hidden = false;
-              return;
-            }
-
-            try {
-              me = await ensureProfile(user);
-              if (!me.email && user.email) me.email = user.email;
-              updateProfileUI();
-              updatePresence(true);
-              $("auth").hidden = true;
-              $("app").hidden = false;
-              listenToCloudData();
-            } catch (error) {
-              me = fallbackProfile(user);
-              updateProfileUI();
-              $("auth").hidden = true;
-              $("app").hidden = false;
-              renderPosts();
-              renderStories([]);
-              renderFriends([]);
-              toast("تم الدخول، راجع قواعد Firestore: " + errorText(error));
-            }
-          });
-          return;
-        } catch (error) {
-          $("mode-badge").textContent = "تعذّر تشغيل Firebase: " + errorText(error);
-        }
-      }
-
-      $("mode-badge").textContent =
-        "وضع تجربة محلي فقط — فعّل Firebase للمراسلة السحابية الحقيقية.";
-      document.querySelectorAll(".provider").forEach(button => {
-        button.disabled = true;
-      });
-
-      let lastEmail = null;
       try {
-        lastEmail = localStorage.getItem("yxa_demo_last_email");
-      } catch {}
+        const v = "10.14.1";
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import(`https://www.gstatic.com/firebasejs/${v}/firebase-app.js`),
+          import(`https://www.gstatic.com/firebasejs/${v}/firebase-auth.js`),
+          import(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore.js`)
+        ]);
 
-      if (lastEmail) {
-        enterLocalSession(lastEmail);
-      } else {
-        $("auth").hidden = false;
-        $("app").hidden = true;
+        fb = { ...authMod, ...fsMod };
+        const app = appMod.initializeApp(firebaseConfig);
+        auth = authMod.getAuth(app);
+        db = fsMod.getFirestore(app);
+        $("mode-badge").textContent = "متصل";
+
+        try {
+          const appCheckMod = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-app-check.js`);
+          if (["localhost", "127.0.0.1"].includes(location.hostname)) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+          appCheckMod.initializeAppCheck(app, {
+            provider: new appCheckMod.CustomProvider({ getToken: async () => ({ token: "", expireTimeMillis: Date.now() + 60000 }) }),
+            isTokenAutoRefreshEnabled: true
+          });
+        } catch {}
+
+        try {
+          const aiMod = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-ai.js`);
+          const ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
+          aiModel = aiMod.getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
+        } catch {}
+
+        authMod.onAuthStateChanged(auth, async user => {
+          unsubs.forEach(u => u());
+          unsubs = [];
+          if (!user) {
+            me = null;
+            $("app").hidden = true;
+            $("auth").hidden = false;
+            return;
+          }
+          me = await ensureProfile(user);
+          if (!me.email && user.email) me.email = user.email;
+          updateProfileUI();
+          updatePresence(true);
+          $("auth").hidden = true;
+          $("app").hidden = false;
+          listenCloud();
+        });
+      } catch (err) {
+        $("mode-badge").textContent = errorText(err);
       }
     }
 
-    document.querySelectorAll("[data-provider]").forEach(button => {
-      button.onclick = async () => {
-        if (authBusy) return;
-        authError();
-        if (!cloudMode || !auth) {
-          authError("فعّل Firebase أولاً لاستخدام تسجيل الدخول.");
-          return;
-        }
-        setAuthButtonsDisabled(true);
+    document.querySelectorAll("[data-provider]").forEach(btn => {
+      btn.onclick = async () => {
+        if (authBusy || !auth) return;
+        $("auth-err").textContent = "";
+        setAuthDisabled(true);
         try {
-          const p = button.dataset.provider;
-          let provider;
-          if (p === "google") provider = new fb.GoogleAuthProvider();
-          else {
-            provider = new fb.OAuthProvider("apple.com");
-            provider.addScope("email");
-            provider.addScope("name");
-          }
+          const provider = btn.dataset.provider === "google"
+            ? new fb.GoogleAuthProvider()
+            : new fb.OAuthProvider("apple.com");
           await fb.signInWithPopup(auth, provider);
-        } catch (error) {
-          authError(errorText(error));
+        } catch (err) {
+          $("auth-err").textContent = errorText(err);
         } finally {
-          setAuthButtonsDisabled(false);
+          setAuthDisabled(false);
         }
       };
     });
 
-    async function emailAuth(createAccount) {
-      if (authBusy) return;
-      authError();
+    async function emailAuth(isSignUp) {
+      if (authBusy || !auth) return;
+      $("auth-err").textContent = "";
       const email = $("em").value.trim();
-      const password = $("pw").value;
-
-      if (!email || !password) {
-        authError("أدخل البريد الإلكتروني وكلمة المرور.");
+      const pass = $("pw").value;
+      if (!email || pass.length < 6) {
+        $("auth-err").textContent = "أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل.";
         return;
       }
-      if (password.length < 6) {
-        authError("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
-        return;
-      }
-      if (!cloudMode) {
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          authError("البريد الإلكتروني غير صالح.");
-          return;
-        }
-        enterLocalSession(email);
-        return;
-      }
-
-      setAuthButtonsDisabled(true);
+      setAuthDisabled(true);
       try {
-        if (createAccount) {
-          await fb.createUserWithEmailAndPassword(auth, email, password);
-        } else {
-          await fb.signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (error) {
-        authError(errorText(error));
+        if (isSignUp) await fb.createUserWithEmailAndPassword(auth, email, pass);
+        else await fb.signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        $("auth-err").textContent = errorText(err);
       } finally {
-        setAuthButtonsDisabled(false);
+        setAuthDisabled(false);
       }
     }
 
     $("em-in").onclick = () => emailAuth(false);
     $("em-up").onclick = () => emailAuth(true);
-    $("pw").onkeydown = event => {
-      if (event.key === "Enter") emailAuth(false);
-    };
+    $("pw").onkeydown = e => { if (e.key === "Enter") emailAuth(false); };
 
     $("b-out").onclick = async () => {
       updatePresence(false);
-      if (!cloudMode) {
-        me = null;
-        try {
-          localStorage.removeItem("yxa_demo_last_email");
-        } catch {}
-        closeModals();
-        $("app").hidden = true;
-        $("auth").hidden = false;
-        return;
-      }
-      try {
-        await fb.signOut(auth);
-      } catch (error) {
-        toast(errorText(error));
-      }
+      if (auth) await fb.signOut(auth);
     };
 
-    /* === نظام المحادثات بديل واتساب === */
-    function chatRoomId(uidA, uidB) {
-      return [uidA, uidB].sort().join("_");
-    }
+    const roomId = (a, b) => [a, b].sort().join("_");
 
     function setReply(msg) {
       replyQuote = msg;
-      if (!msg) {
-        $("reply-preview").hidden = true;
-        return;
+      $("reply-preview").hidden = !msg;
+      if (msg) {
+        $("reply-text").textContent = "رد على: " + (msg.text || (msg.image ? "📷 صورة" : "🎙️ رسالة صوتية")).slice(0, 60);
+        $("c-in").focus();
       }
-      $("reply-text").textContent = "رد على: " + (msg.text || (msg.image ? "📷 صورة" : "🎙️ رسالة صوتية")).slice(0, 60);
-      $("reply-preview").hidden = false;
-      $("c-in").focus();
     }
 
     $("reply-cancel").onclick = () => setReply(null);
@@ -1422,58 +984,44 @@
     function renderChatMessages(messages) {
       const feed = $("c-feed");
       feed.replaceChildren();
-
       messages.forEach(msg => {
         const isMe = me && msg.senderId === me.uid;
         const bubble = el("div", "bubble " + (isMe ? "me" : "other"));
 
-        if (msg.replyTo) {
-          bubble.append(el("div", "quote-box", msg.replyTo));
-        }
-
+        if (msg.replyTo) bubble.append(el("div", "quote-box", msg.replyTo));
         if (msg.image) {
           const img = el("img", "chat-img");
           img.src = msg.image;
-          img.alt = "صورة مرسلة";
           img.onclick = () => window.open(msg.image, "_blank");
           bubble.append(img);
         }
-
         if (msg.audio) {
           const audio = el("audio");
           audio.controls = true;
           audio.src = msg.audio;
-          audio.style.maxWidth = "230px";
+          audio.style.maxWidth = "220px";
           bubble.append(audio);
         }
-
-        if (msg.text) {
-          bubble.append(el("div", "", msg.text));
-        }
+        if (msg.text) bubble.append(el("div", "", msg.text));
 
         const meta = el("div", "bubble-meta");
         meta.append(el("span", "", formatTime(msg.ts)));
-        if (isMe) {
-          meta.append(el("span", "", msg.read ? "✓✓" : "✓"));
-        }
+        if (isMe) meta.append(el("span", "", msg.read ? "✓✓" : "✓"));
 
         const replyBtn = el("button", "btn small", "↩");
-        replyBtn.type = "button";
         replyBtn.style.padding = "0 .35rem";
-        replyBtn.title = "رد على الرسالة";
         replyBtn.onclick = () => setReply(msg);
         meta.append(replyBtn);
 
         bubble.append(meta);
         feed.append(bubble);
       });
-
       feed.scrollTop = feed.scrollHeight;
     }
 
     function openChat(friend) {
-      if (chatUnsubscribe) { chatUnsubscribe(); chatUnsubscribe = null; }
-      if (friendStatusUnsub) { friendStatusUnsub(); friendStatusUnsub = null; }
+      if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+      if (statusUnsub) { statusUnsub(); statusUnsub = null; }
 
       chatFriend = friend;
       setReply(null);
@@ -1483,60 +1031,38 @@
 
       $("c-avatar").textContent = (friend.name || "؟").slice(0, 1);
       $("c-name").textContent = friend.name || "عضو";
-      $("c-id").textContent = friend.yxaId || "";
-      $("c-status").textContent = friend.online ? "متصل الآن" : (friend.bio || "غير متصل");
+      $("c-id").textContent = friend.phone || friend.yxaId || "";
+      $("c-status").textContent = friend.online ? "متصل الآن" : "";
       renderFriends(friends);
-
-      if (!cloudMode || !me || !friend.id || friend.id === "support") {
-        const key = "chat_" + (friend.yxaId || friend.id || "default");
-        renderChatMessages(LocalStore.get(key, []));
-        return;
-      }
 
       fb.updateDoc(fb.doc(db, "users", me.uid, "friends", friend.id), { unread: 0 }).catch(() => {});
 
-      friendStatusUnsub = fb.onSnapshot(
-        fb.doc(db, "users", friend.id),
-        snap => {
-          if (!snap.exists()) return;
-          const data = snap.data();
-          const roomId = chatRoomId(me.uid, friend.id);
-          if (data.typingIn === roomId) {
-            $("c-status").textContent = "يكتب الآن...";
-          } else if (data.online) {
-            $("c-status").textContent = "متصل الآن";
-          } else {
-            $("c-status").textContent = data.lastSeen ? "آخر ظهور " + formatTime(data.lastSeen) : (data.bio || "");
-          }
-        },
-        () => {}
-      );
+      const rid = roomId(me.uid, friend.id);
+      statusUnsub = fb.onSnapshot(fb.doc(db, "users", friend.id), snap => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        $("c-status").textContent = d.typingIn === rid ? "يكتب الآن..." : d.online ? "متصل الآن" : (d.bio || "");
+      }, () => {});
 
-      const roomId = chatRoomId(me.uid, friend.id);
-      chatUnsubscribe = fb.onSnapshot(
-        fb.query(fb.collection(db, "chats", roomId, "messages"), fb.orderBy("ts", "asc"), fb.limit(150)),
+      chatUnsub = fb.onSnapshot(
+        fb.query(fb.collection(db, "chats", rid, "messages"), fb.orderBy("ts", "asc"), fb.limit(150)),
         snap => {
-          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderChatMessages(list);
+          renderChatMessages(snap.docs.map(d => ({ id: d.id, ...d.data() })));
           snap.docs.forEach(d => {
-            const m = d.data();
-            if (m.senderId !== me.uid && !m.read) {
-              fb.updateDoc(fb.doc(db, "chats", roomId, "messages", d.id), { read: true }).catch(() => {});
+            if (d.data().senderId !== me.uid && !d.data().read) {
+              fb.updateDoc(fb.doc(db, "chats", rid, "messages", d.id), { read: true }).catch(() => {});
             }
           });
         },
-        error => toast(errorText(error))
+        err => toast(errorText(err))
       );
     }
 
-    $("chat-back").onclick = () => {
-      $("wa-shell").classList.remove("in-chat");
-    };
+    $("chat-back").onclick = () => $("wa-shell").classList.remove("in-chat");
 
     $("c-in").oninput = () => {
-      if (!cloudMode || !me || !chatFriend || chatFriend.id === "support") return;
-      const roomId = chatRoomId(me.uid, chatFriend.id);
-      fb.updateDoc(fb.doc(db, "users", me.uid), { typingIn: roomId }).catch(() => {});
+      if (!me || !chatFriend) return;
+      fb.updateDoc(fb.doc(db, "users", me.uid), { typingIn: roomId(me.uid, chatFriend.id) }).catch(() => {});
       clearTimeout(typingTimer);
       typingTimer = setTimeout(() => {
         fb.updateDoc(fb.doc(db, "users", me.uid), { typingIn: "" }).catch(() => {});
@@ -1545,53 +1071,38 @@
 
     async function sendChatPayload(payload) {
       if (!me || !chatFriend) return;
-      const msgObj = {
-        senderId: me.uid,
-        read: false,
-        ...payload
-      };
+      const msg = { senderId: me.uid, read: false, ...payload };
       if (replyQuote) {
-        msgObj.replyTo = (replyQuote.text || (replyQuote.image ? "📷 صورة" : "🎙️ رسالة صوتية")).slice(0, 80);
+        msg.replyTo = (replyQuote.text || (replyQuote.image ? "📷 صورة" : "🎙️ رسالة صوتية")).slice(0, 80);
         setReply(null);
       }
-
-      const previewText = payload.text || (payload.image ? "📷 صورة" : "🎙️ رسالة صوتية");
-
-      if (!cloudMode || !chatFriend.id || chatFriend.id === "support") {
-        const key = "chat_" + (chatFriend.yxaId || chatFriend.id || "default");
-        const next = [...LocalStore.get(key, []), { ...msgObj, ts: Date.now() }];
-        LocalStore.set(key, next);
-        renderChatMessages(next);
-        friends = friends.map(f => f.id === chatFriend.id ? { ...f, lastMsg: previewText, lastTime: formatTime(Date.now()) } : f);
-        LocalStore.set("friends", friends);
-        renderFriends(friends);
-        return;
-      }
+      const preview = payload.text || (payload.image ? "📷 صورة" : "🎙️ رسالة صوتية");
+      const rid = roomId(me.uid, chatFriend.id);
 
       try {
-        const roomId = chatRoomId(me.uid, chatFriend.id);
-        await fb.addDoc(fb.collection(db, "chats", roomId, "messages"), {
-          ...msgObj,
-          ts: fb.serverTimestamp()
-        });
+        await fb.addDoc(fb.collection(db, "chats", rid, "messages"), { ...msg, ts: fb.serverTimestamp() });
         await fb.updateDoc(fb.doc(db, "users", me.uid), { typingIn: "" }).catch(() => {});
-        const nowStr = formatTime(new Date());
+        const now = formatTime(new Date());
         await fb.setDoc(fb.doc(db, "users", me.uid, "friends", chatFriend.id), {
           name: chatFriend.name || "عضو",
           yxaId: chatFriend.yxaId || "",
-          lastMsg: previewText,
-          lastTime: nowStr,
+          phone: chatFriend.phone || "",
+          phoneDigits: chatFriend.phoneDigits || "",
+          lastMsg: preview,
+          lastTime: now,
           unread: 0
         }, { merge: true });
         await fb.setDoc(fb.doc(db, "users", chatFriend.id, "friends", me.uid), {
           name: me.name || "عضو",
           yxaId: me.yxaId || "",
-          lastMsg: previewText,
-          lastTime: nowStr,
+          phone: me.phone || "",
+          phoneDigits: me.phoneDigits || "",
+          lastMsg: preview,
+          lastTime: now,
           unread: fb.increment(1)
         }, { merge: true });
-      } catch (error) {
-        toast(errorText(error));
+      } catch (err) {
+        toast(errorText(err));
       }
     }
 
@@ -1603,33 +1114,26 @@
     };
 
     $("c-in").onkeydown = e => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        $("c-send").click();
-      }
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("c-send").click(); }
     };
 
-    /* ضغط وإرسال صورة داخل المحادثة */
     $("c-img").onchange = async e => {
       const file = e.target.files?.[0];
       e.target.value = "";
       if (!file) return;
       try {
-        const bitmap = await createImageBitmap(file);
-        const maxSide = 720;
-        const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+        const bmp = await createImageBitmap(file);
+        const scale = Math.min(1, 720 / Math.max(bmp.width, bmp.height));
         const canvas = document.createElement("canvas");
-        canvas.width = Math.round(bitmap.width * scale);
-        canvas.height = Math.round(bitmap.height * scale);
-        canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
-        await sendChatPayload({ image: dataUrl });
+        canvas.width = Math.round(bmp.width * scale);
+        canvas.height = Math.round(bmp.height * scale);
+        canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        await sendChatPayload({ image: canvas.toDataURL("image/jpeg", 0.72) });
       } catch {
-        toast("تعذّر معالجة الصورة.");
+        toast("تعذّر معالجة الصورة");
       }
     };
 
-    /* تسجيل رسالة صوتية وإرسالها */
     $("c-mic").onclick = async () => {
       if (mediaRecorder && mediaRecorder.state === "recording") {
         mediaRecorder.stop();
@@ -1641,130 +1145,77 @@
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioChunks = [];
         mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = ev => {
-          if (ev.data.size > 0) audioChunks.push(ev.data);
-        };
-        mediaRecorder.onstop = async () => {
+        mediaRecorder.ondataavailable = ev => { if (ev.data.size > 0) audioChunks.push(ev.data); };
+        mediaRecorder.onstop = () => {
           stream.getTracks().forEach(t => t.stop());
           const blob = new Blob(audioChunks, { type: "audio/webm" });
-          if (blob.size > 700000) {
-            toast("المقطع الصوتي طويل جداً، اجعله أقصر.");
-            return;
-          }
+          if (blob.size > 700000) return toast("المقطع الصوتي طويل جداً");
           const reader = new FileReader();
-          reader.onloadend = async () => {
-            await sendChatPayload({ audio: reader.result });
-          };
+          reader.onloadend = () => sendChatPayload({ audio: reader.result });
           reader.readAsDataURL(blob);
         };
         mediaRecorder.start();
         $("c-mic").textContent = "⏹️";
         $("c-mic").classList.add("primary");
-        toast("جاري التسجيل... اضغط مرة أخرى للإرسال.");
       } catch {
-        toast("تعذّر الوصول إلى الميكروفون.");
+        toast("تعذّر الوصول للميكروفون");
       }
     };
 
     $("f-add").onclick = async () => {
-      const code = $("f-in").value.trim().toUpperCase();
-      if (!code || !me) return;
-
-      if (!cloudMode) {
-        if (friends.some(item => item.yxaId === code)) {
-          toast("جهة الاتصال مضافة بالفعل.");
-          return;
-        }
-        const updated = [...friends, { id: "f_" + Date.now(), name: code, yxaId: code }];
-        LocalStore.set("friends", updated);
-        renderFriends(updated);
-        $("f-in").value = "";
-        toast("تمت الإضافة محلياً.");
-        return;
-      }
+      const raw = $("f-in").value.trim();
+      if (!raw || !me) return;
+      const code = raw.toUpperCase();
+      const digits = normalizePhone(raw);
 
       try {
-        const snap = await fb.getDocs(
-          fb.query(fb.collection(db, "users"), fb.where("yxaId", "==", code), fb.limit(1))
-        );
-        if (snap.empty) {
-          toast("لم يتم العثور على مستخدم بهذا الرقم.");
-          return;
+        let snap = null;
+        if (code.startsWith("YXA-")) {
+          snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("yxaId", "==", code), fb.limit(1)));
+        } else if (digits.length >= 7) {
+          snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("phoneDigits", "==", digits), fb.limit(1)));
+          if (snap.empty) {
+            snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("phone", "==", raw), fb.limit(1)));
+          }
+        } else {
+          return toast("أدخل رقم جوال صحيح أو رقم YXA مثل YXA-123456");
         }
+
+        if (!snap || snap.empty) return toast("لم يتم العثور على مستخدم بهذا الرقم");
         const target = snap.docs[0];
-        if (target.id === me.uid) {
-          toast("لا يمكنك إضافة نفسك.");
-          return;
-        }
-        const targetData = target.data();
+        if (target.id === me.uid) return toast("لا يمكنك إضافة نفسك");
+
+        const d = target.data();
         await fb.setDoc(fb.doc(db, "users", me.uid, "friends", target.id), {
-          name: targetData.name || "عضو",
-          yxaId: targetData.yxaId || code,
+          name: d.name || "عضو",
+          yxaId: d.yxaId || "",
+          phone: d.phone || "",
+          phoneDigits: d.phoneDigits || "",
           unread: 0
         }, { merge: true });
         $("f-in").value = "";
-        toast("تمت إضافة جهة الاتصال.");
-      } catch (error) {
-        toast(errorText(error));
+        toast("تمت إضافة الصديق");
+      } catch (err) {
+        toast(errorText(err));
       }
     };
 
-    /* === المنشورات والحالات === */
     $("post-add").onclick = async () => {
       const text = $("post-in").value.trim();
       if (!text || !me) return;
-
-      if (!cloudMode) {
-        posts = [{
-          id: "p_" + Date.now(),
-          uid: me.uid,
-          author: me.name,
-          text,
-          likes: [],
-          timeStr: "الآن"
-        }, ...posts];
-        LocalStore.set("posts", posts);
-        $("post-in").value = "";
-        renderPosts();
-        toast("تم النشر محلياً.");
-        return;
-      }
-
       try {
-        await fb.addDoc(fb.collection(db, "posts"), {
-          uid: me.uid,
-          author: me.name,
-          text,
-          likes: [],
-          ts: fb.serverTimestamp()
-        });
+        await fb.addDoc(fb.collection(db, "posts"), { uid: me.uid, author: me.name, text, likes: [], ts: fb.serverTimestamp() });
         $("post-in").value = "";
-        toast("تم النشر.");
-      } catch (error) {
-        toast(errorText(error));
+      } catch (err) {
+        toast(errorText(err));
       }
     };
 
-    async function toggleLike(post, likes, likedByMe) {
+    async function toggleLike(post, liked) {
       if (!me) return;
-      const nextLikes = likedByMe
-        ? likes.filter(id => id !== me.uid)
-        : [...likes, me.uid];
-
-      if (!cloudMode) {
-        posts = posts.map(item => item.id === post.id ? { ...item, likes: nextLikes } : item);
-        LocalStore.set("posts", posts);
-        renderPosts();
-        return;
-      }
-
-      try {
-        await fb.updateDoc(fb.doc(db, "posts", post.id), {
-          likes: likedByMe ? fb.arrayRemove(me.uid) : fb.arrayUnion(me.uid)
-        });
-      } catch (error) {
-        toast(errorText(error));
-      }
+      await fb.updateDoc(fb.doc(db, "posts", post.id), {
+        likes: liked ? fb.arrayRemove(me.uid) : fb.arrayUnion(me.uid)
+      }).catch(err => toast(errorText(err)));
     }
 
     $("del-yes").onclick = async () => {
@@ -1772,120 +1223,63 @@
       const id = pendingDeleteId;
       pendingDeleteId = null;
       closeModals();
-
-      if (!cloudMode) {
-        posts = posts.filter(item => item.id !== id);
-        LocalStore.set("posts", posts);
-        renderPosts();
-        toast("تم الحذف.");
-        return;
-      }
-
-      try {
-        await fb.deleteDoc(fb.doc(db, "posts", id));
-        toast("تم الحذف.");
-      } catch (error) {
-        toast(errorText(error));
-      }
+      await fb.deleteDoc(fb.doc(db, "posts", id)).catch(err => toast(errorText(err)));
     };
 
-    $("st-add").onclick = () => {
-      $("st-in").value = "";
-      openModal("m-add-story");
-    };
-
+    $("st-add").onclick = () => { $("st-in").value = ""; openModal("m-add-story"); };
     $("st-save").onclick = async () => {
       const text = $("st-in").value.trim();
       if (!text || !me) return;
-
-      if (!cloudMode) {
-        const current = LocalStore.get("stories", []);
-        const updated = [{ author: me.name, text }, ...current].slice(0, 20);
-        LocalStore.set("stories", updated);
-        renderStories(updated);
-        closeModals();
-        toast("تم نشر الحالة محلياً.");
-        return;
-      }
-
       try {
-        await fb.addDoc(fb.collection(db, "stories"), {
-          uid: me.uid,
-          author: me.name,
-          text,
-          ts: fb.serverTimestamp()
-        });
+        await fb.addDoc(fb.collection(db, "stories"), { uid: me.uid, author: me.name, text, ts: fb.serverTimestamp() });
         closeModals();
-        toast("تم نشر الحالة.");
-      } catch (error) {
-        toast(errorText(error));
+      } catch (err) {
+        toast(errorText(err));
       }
     };
 
-    /* === الملف الشخصي والذكاء الاصطناعي === */
     $("a-save").onclick = async () => {
-      const nextName = $("a-name").value.trim();
-      const nextBio = $("a-bio").value.trim();
-      if (!nextName || !me) return;
-      me.name = nextName;
-      me.bio = nextBio;
+      const name = $("a-name").value.trim();
+      const phone = $("a-phone").value.trim();
+      const phoneDigits = normalizePhone(phone);
+      const bio = $("a-bio").value.trim();
+      if (!name || !me) return;
+
+      me.name = name;
+      me.phone = phone;
+      me.phoneDigits = phoneDigits;
+      me.bio = bio;
       updateProfileUI();
 
-      if (!cloudMode) {
-        if (me.email) {
-          localStorage.setItem("yxa_demo_user_" + me.email.toLowerCase(), JSON.stringify(me));
-        }
-        toast("تم الحفظ محلياً.");
-        return;
-      }
-
-      try {
-        await fb.updateDoc(fb.doc(db, "users", me.uid), { name: nextName, bio: nextBio });
-        toast("تم تحديث الملف الشخصي.");
-      } catch (error) {
-        toast(errorText(error));
-      }
+      await fb.updateDoc(fb.doc(db, "users", me.uid), { name, phone, phoneDigits, bio })
+        .then(() => toast("تم الحفظ"))
+        .catch(err => toast(errorText(err)));
     };
 
-    $("a-copy").onclick = () => {
-      if (me?.yxaId) copyText(me.yxaId);
-    };
-
+    $("a-copy").onclick = () => { if (me?.yxaId) copyText(me.yxaId); };
     $("g-save").onclick = () => {
       geminiKey = $("g-key").value.trim();
-      try {
-        localStorage.setItem("yxa_gkey", geminiKey);
-        toast("تم حفظ مفتاح Gemini.");
-      } catch {
-        toast("تعذّر حفظ المفتاح.");
-      }
+      try { localStorage.setItem("yxa_gkey", geminiKey); toast("تم حفظ المفتاح"); } catch {}
     };
 
-    async function generateWithModel(prompt) {
-      if (cloudMode && aiModel) {
-        const result = await aiModel.generateContent(prompt);
-        const text = result?.response?.text?.();
+    async function askAI(prompt) {
+      if (aiModel) {
+        const res = await aiModel.generateContent(prompt);
+        const text = res?.response?.text?.();
         if (text?.trim()) return text.trim();
       }
-
       if (!geminiKey) {
-        toast("أدخل مفتاح Gemini API أو فعّل Firebase AI.");
+        toast("أدخل مفتاح Gemini API");
         return null;
       }
-
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }]
-          })
-        }
-      );
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error?.message || "فشل طلب Gemini");
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "لم يرد النموذج بنص.";
+      if (!res.ok) throw new Error(data?.error?.message || "فشل الطلب");
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
     }
 
     $("ai-send").onclick = async () => {
@@ -1894,24 +1288,21 @@
       $("ai-in").value = "";
       $("ai-feed").append(el("div", "bubble me", prompt));
       try {
-        const reply = await generateWithModel(prompt);
+        const reply = await askAI(prompt);
         if (reply) $("ai-feed").append(el("div", "bubble other", reply));
-      } catch (error) {
-        toast(errorText(error));
+      } catch (err) {
+        toast(errorText(err));
       }
     };
 
     $("post-ai").onclick = async () => {
       const draft = $("post-in").value.trim();
-      if (!draft) {
-        toast("اكتب مسودة أولاً ليصيغها الذكاء الاصطناعي.");
-        return;
-      }
+      if (!draft) return toast("اكتب نصاً أولاً");
       try {
-        const polished = await generateWithModel(`أعد صياغة المنشور التالي بأسلوب واضح وجذاب باللغة العربية دون مقدمات:\n${draft}`);
-        if (polished) $("post-in").value = polished;
-      } catch (error) {
-        toast(errorText(error));
+        const out = await askAI(`أعد صياغة النص التالي بأسلوب عربي واضح ومختصر:\n${draft}`);
+        if (out) $("post-in").value = out;
+      } catch (err) {
+        toast(errorText(err));
       }
     };
 
