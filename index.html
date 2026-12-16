@@ -157,7 +157,7 @@
 
     .wa-shell {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 315px 1fr;
       flex: 1;
       min-height: 0;
       background: var(--card);
@@ -174,6 +174,13 @@
     }
 
     .wa-list { flex: 1; overflow-y: auto; }
+
+    .lookup-box {
+      padding: .55rem;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+    }
 
     .wa-chat-item {
       display: flex;
@@ -428,18 +435,16 @@
         <div id="wa-shell" class="wa-shell">
           <aside class="wa-sidebar">
             <div class="stack" style="padding:.7rem;border-bottom:1px solid var(--border)">
-              <div class="row">
-                <input id="f-in" class="inp mono" placeholder="رقم الجوال أو YXA-123456" dir="ltr">
-                <button class="btn primary" id="f-add">+</button>
-              </div>
-              <input id="chat-search" class="inp" placeholder="بحث...">
+              <input id="phone-lookup" type="tel" class="inp mono" dir="ltr"
+                placeholder="اكتب رقم الجوال أو YXA لبدء محادثة...">
+              <div id="lookup-result" class="lookup-box" hidden></div>
             </div>
             <div id="f-list" class="wa-list"></div>
           </aside>
 
           <div class="wa-main">
             <div id="chat-empty" class="empty-state" style="margin:auto">
-              اختر محادثة أو أضف صديقاً برقم الجوال أو رقم YXA للبدء.
+              اكتب رقم الجوال في الأعلى ليظهر لك الشخص وتبدأ محادثته مباشرة.
             </div>
 
             <div id="chat-active" hidden style="display:flex;flex-direction:column;height:100%">
@@ -645,6 +650,7 @@
     let chatUnsub = null;
     let statusUnsub = null;
     let typingTimer = null;
+    let lookupTimer = null;
     let replyQuote = null;
     let mediaRecorder = null;
     let audioChunks = [];
@@ -720,7 +726,7 @@
 
     function renderFriends(items) {
       friends = items;
-      const q = $("chat-search").value.trim().toLowerCase();
+      const q = $("phone-lookup").value.trim().toLowerCase();
       const qDigits = normalizePhone(q);
       const filtered = q
         ? items.filter(f =>
@@ -734,7 +740,7 @@
       list.replaceChildren();
 
       if (!filtered.length) {
-        list.append(el("div", "empty-state", "لا توجد محادثات"));
+        list.append(el("div", "empty-state", "لا توجد محادثات محفوظة"));
         return;
       }
 
@@ -767,7 +773,88 @@
       });
     }
 
-    $("chat-search").oninput = () => renderFriends(friends);
+    function renderLookupCard(userObj, rawInput, digits) {
+      const box = $("lookup-result");
+      box.replaceChildren();
+      box.hidden = false;
+
+      if (userObj) {
+        const row = el("div", "row sp");
+        const info = el("div");
+        info.append(
+          el("div", "bold", userObj.name || "عضو"),
+          el("div", "small mono muted", userObj.phone || userObj.yxaId || "")
+        );
+        const talkBtn = el("button", "btn primary", "💬 مراسلة");
+        talkBtn.type = "button";
+        talkBtn.onclick = () => {
+          $("phone-lookup").value = "";
+          box.hidden = true;
+          renderFriends(friends);
+          openChat(userObj);
+        };
+        row.append(info, talkBtn);
+        box.append(row);
+        return;
+      }
+
+      box.append(el("div", "small muted", "هذا الرقم غير مسجل في تواصل | YXA بعد."));
+      if (digits.length >= 8) {
+        const waLink = el("a", "btn small", "فتح في واتساب");
+        waLink.href = "https://wa.me/" + digits;
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.style.marginTop = ".45rem";
+        box.append(waLink);
+      }
+    }
+
+    $("phone-lookup").oninput = () => {
+      renderFriends(friends);
+      const raw = $("phone-lookup").value.trim();
+      const code = raw.toUpperCase();
+      const digits = normalizePhone(raw);
+      const box = $("lookup-result");
+
+      clearTimeout(lookupTimer);
+      if (!raw || (!code.startsWith("YXA-") && digits.length < 7)) {
+        box.hidden = true;
+        return;
+      }
+
+      const localMatch = friends.find(f =>
+        (code.startsWith("YXA-") && (f.yxaId || "").toUpperCase() === code) ||
+        (digits.length >= 7 && String(f.phoneDigits || "") === digits)
+      );
+      if (localMatch) {
+        renderLookupCard(localMatch, raw, digits);
+        return;
+      }
+
+      if (!db || !me) return;
+      lookupTimer = setTimeout(async () => {
+        try {
+          let snap = null;
+          if (code.startsWith("YXA-")) {
+            snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("yxaId", "==", code), fb.limit(1)));
+          } else {
+            snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("phoneDigits", "==", digits), fb.limit(1)));
+            if (snap.empty) {
+              snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("phone", "==", raw), fb.limit(1)));
+            }
+          }
+
+          if (snap && !snap.empty && snap.docs[0].id !== me.uid) {
+            const docSnap = snap.docs[0];
+            renderLookupCard({ id: docSnap.id, ...docSnap.data() }, raw, digits);
+          } else {
+            renderLookupCard(null, raw, digits);
+          }
+        } catch {
+          box.hidden = true;
+        }
+      }, 250);
+    };
 
     function renderPosts() {
       const feed = $("posts");
@@ -1033,9 +1120,16 @@
       $("c-name").textContent = friend.name || "عضو";
       $("c-id").textContent = friend.phone || friend.yxaId || "";
       $("c-status").textContent = friend.online ? "متصل الآن" : "";
+      $("c-in").focus();
       renderFriends(friends);
 
-      fb.updateDoc(fb.doc(db, "users", me.uid, "friends", friend.id), { unread: 0 }).catch(() => {});
+      fb.setDoc(fb.doc(db, "users", me.uid, "friends", friend.id), {
+        name: friend.name || "عضو",
+        yxaId: friend.yxaId || "",
+        phone: friend.phone || "",
+        phoneDigits: friend.phoneDigits || "",
+        unread: 0
+      }, { merge: true }).catch(() => {});
 
       const rid = roomId(me.uid, friend.id);
       statusUnsub = fb.onSnapshot(fb.doc(db, "users", friend.id), snap => {
@@ -1159,44 +1253,6 @@
         $("c-mic").classList.add("primary");
       } catch {
         toast("تعذّر الوصول للميكروفون");
-      }
-    };
-
-    $("f-add").onclick = async () => {
-      const raw = $("f-in").value.trim();
-      if (!raw || !me) return;
-      const code = raw.toUpperCase();
-      const digits = normalizePhone(raw);
-
-      try {
-        let snap = null;
-        if (code.startsWith("YXA-")) {
-          snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("yxaId", "==", code), fb.limit(1)));
-        } else if (digits.length >= 7) {
-          snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("phoneDigits", "==", digits), fb.limit(1)));
-          if (snap.empty) {
-            snap = await fb.getDocs(fb.query(fb.collection(db, "users"), fb.where("phone", "==", raw), fb.limit(1)));
-          }
-        } else {
-          return toast("أدخل رقم جوال صحيح أو رقم YXA مثل YXA-123456");
-        }
-
-        if (!snap || snap.empty) return toast("لم يتم العثور على مستخدم بهذا الرقم");
-        const target = snap.docs[0];
-        if (target.id === me.uid) return toast("لا يمكنك إضافة نفسك");
-
-        const d = target.data();
-        await fb.setDoc(fb.doc(db, "users", me.uid, "friends", target.id), {
-          name: d.name || "عضو",
-          yxaId: d.yxaId || "",
-          phone: d.phone || "",
-          phoneDigits: d.phoneDigits || "",
-          unread: 0
-        }, { merge: true });
-        $("f-in").value = "";
-        toast("تمت إضافة الصديق");
-      } catch (err) {
-        toast(errorText(err));
       }
     };
 
